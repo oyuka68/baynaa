@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Orood uzeerei huurhunuu</title>
+
+<style>
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:pink;
+ font-family:Arial;
+ overflow:hidden;
+}
+
+.box{text-align:center;}
+
+.buttons{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+}
+
+button{
+ height:70px;
+ width:160px;
+ font-size:22px;
+ border:none;
+ border-radius:14px;
+ color:white;
+ cursor:pointer;
+ transition:.3s ease;
+}
+
+#yes{background:#4caf50;}
+#no{background:#f44336;}
+
+.cat{
+ width:220px;
+ margin-top:40px;
+}
+
+/* floating hearts */
+.heart{
+ position:absolute;
+ animation:float 3s linear infinite;
+ opacity:.7;
+}
+
+@keyframes float{
+ from{transform:translateY(100vh);}
+ to{transform:translateY(-120px);}
+}
+
+/* POPUP */
+.popup{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.4);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:10;
+}
+
+.popup-box{
+ background:white;
+ padding:35px 50px;
+ border-radius:20px;
+ text-align:center;
+ font-size:22px;
+ animation:pop .4s ease;
+}
+
+@keyframes pop{
+ from{transform:scale(.5);}
+ to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Баянаадаа гоё бэлэг авч өгмөөр байна уу ❤️</h1>
+
+<div class="buttons">
+<button id="yes" onclick="yesClick()">Хэрэггүйдээ</button>
+<button id="no" onclick="noClick()">Өгөхгүй</button>
+</div>
+
+<img class="cat" src="nm/image.png">
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+ <div class="popup-box">
+  💖 Хэрэггүй гээд байхаддаа 🥰<br><br>
+  одоо тэгээд гоё юм өгөөрэй 😆❤️
+ </div>
+</div>
+
+<script>
+let grow = 0;
+let count = 0;
+
+const noTexts = [
+"Нээрээ юу?",
+"үнэхээр үү",
+"яг бодсон биздээ",
+"Өгөхгүй л бол өгөхгүй",
+"Дахиад бод доо",
+"За сүүлчийнх 😭"
+];
+
+function yesClick(){
+
+ // popup
+ document.getElementById("popup").style.display="flex";
+
+ // HEART BURST
+ for(let i=0;i<40;i++){
+  let h=document.createElement("div");
+  h.innerText="❤️";
+  h.style.position="absolute";
+  h.style.left="50%";
+  h.style.top="50%";
+  h.style.fontSize=20+Math.random()*30+"px";
+
+  let x=(Math.random()-0.5)*600;
+  let y=(Math.random()-0.5)*600;
+
+  h.animate([
+   {transform:"translate(0,0)",opacity:1},
+   {transform:`translate(${x}px,${y}px)`,opacity:0}
+  ],{duration:1500});
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1500);
+ }
+}
+
+function noClick(){
+
+ grow++;
+
+ const yes=document.getElementById("yes");
+ const no=document.getElementById("no");
+
+ yes.style.width = 160 + grow*120 + "px";
+ no.style.width = Math.max(160 - grow*30, 40) + "px";
+
+ if(grow>6) no.style.display="none";
+
+ if(count < noTexts.length){
+  no.innerText = noTexts[count];
+  count++;
+ }
+}
+
+// floating hearts
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=20+Math.random()*25+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},400);
+</script>
+
+</body>
+</html>
